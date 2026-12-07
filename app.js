@@ -45,15 +45,14 @@
   // old home links (#chez-vous / #cv-list) now lead to the locked Mockup page
   if(home&&/^#(chez-vous|cv-list)$/.test(location.hash)){if(ok())location.replace(idx);else{history.replaceState(null,'',location.pathname+location.search);open(idx,false)}}
 })();
-// v57 per-concept access (Mockup cards): each « Découvrir le concept » asks its own password (SHA-256 only) + mandatory confidentiality checkbox; unlock kept in sessionStorage 'gc-cv-<slug>'
+// v58 per-concept access (Mockup cards 1–4 only): each « Découvrir le concept » asks its own password (SHA-256 only) + mandatory confidentiality checkbox; unlock kept in sessionStorage 'gc-cv-<slug>'
 (function(){
   var links=document.querySelectorAll('a[data-cv]');if(!links.length)return;
   var H=document.documentElement,K={
     'europe-memoires-vivantes':'2416cf75830de98f6f3112e910960adb9ba2976fd69aa13825a31e20fe2af376',
     'chronoscope-xr':'4b2fec575fa262b89766e8d0267320569ef383e6e3f3d251d711f022a0031be4',
     'opera-liege':'3586c42d6b76677710e8c73c6088b9cc09f3495fc4b491da7e63079504267f65',
-    'espace-gutenberg':'a988c7936031c1fec85904ec8bfb11dfd3199b3a68d34458afe811a87944156b',
-    'canevas-scenarios-xr':'ae5c1033f7ba0407ca5e2af98ab8185d50611c0a314456710dd5682436c6dac1'};
+    'espace-gutenberg':'a988c7936031c1fec85904ec8bfb11dfd3199b3a68d34458afe811a87944156b'};
   function hex(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
   function sha(s){if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);return Promise.reject()}
   function T(fr,en){return '<span lang="fr">'+fr+'</span><span lang="en">'+en+'</span>'}
